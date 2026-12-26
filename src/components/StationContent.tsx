@@ -13,7 +13,7 @@ import {
 import { distance, nearest } from '../domain/geo.ts';
 import type { BusStop, Exit, LonLat, Station, StationPlan } from '../domain/types.ts';
 import { formatDistance, t } from '../i18n/index.ts';
-import { BackIcon, CheckIcon, ExitIcon, ShareIcon } from './icons.tsx';
+import { BackIcon, CheckIcon, ChevronIcon, ExitIcon, ShareIcon } from './icons.tsx';
 import { LineBadges } from './LineBadge.tsx';
 import { StationList } from './StationList.tsx';
 
@@ -51,7 +51,7 @@ export function StationContent({ station }: { station: Station }) {
       <NearbyNote station={station} />
 
       {state.status === 'ready' && state.id === station.id ? (
-        <PlanDetails station={station} plan={state.plan} />
+        <PlanDetails key={station.id} station={station} plan={state.plan} />
       ) : state.status === 'error' ? (
         <div class="notice" role="alert">
           <p>{t('station.unavailable')}</p>
@@ -128,9 +128,13 @@ function PlanDetails({ station, plan }: { station: Station; plan: StationPlan })
           <p class="muted">{t(surface ? 'station.noExitsSurface' : 'station.noExits')}</p>
         )}
       </section>
-      <section>
-        <h2>{t('station.bus')}</h2>
-        {plan.bus.length > 0 ? (
+      {plan.bus.length > 0 ? (
+        // 大站的公交列表很长，默认收起，下面的"相邻车站"才容易看到
+        <details class="fold">
+          <summary>
+            <h2>{t('station.bus')}</h2>
+            <ChevronIcon />
+          </summary>
           <ul class="rows">
             {groupStops(plan.bus).map((stop) => (
               <li key={stop.name}>
@@ -142,10 +146,13 @@ function PlanDetails({ station, plan }: { station: Station; plan: StationPlan })
               </li>
             ))}
           </ul>
-        ) : (
+        </details>
+      ) : (
+        <section>
+          <h2>{t('station.bus')}</h2>
           <p class="muted">{t('station.noBus')}</p>
-        )}
-      </section>
+        </section>
+      )}
     </>
   );
 }
