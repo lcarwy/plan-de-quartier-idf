@@ -718,6 +718,11 @@ article > .notice {
     transform: translateX(-50%);
   }
 
+  /* 来源说明让到展开按钮上方，互不遮挡 */
+  .map .maplibregl-ctrl-bottom-right {
+    bottom: 32px;
+  }
+
   .panel-expanded .panel-handle .icon {
     transform: rotate(180deg);
   }
