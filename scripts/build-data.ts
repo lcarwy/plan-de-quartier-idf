@@ -30,6 +30,7 @@ import {
   simplify,
   unionRings,
 } from './lib.ts';
+import { originOf, readOrigins } from './origins.ts';
 
 const ROOT = join(import.meta.dirname, '..');
 const OUT = join(ROOT, 'public/data');
@@ -386,14 +387,17 @@ async function main(): Promise<void> {
   const walks = await updateWalks(stations, exitsOf);
 
   // —— 写文件 ——
+  const origins = await readOrigins();
   await mkdir(PLANS, { recursive: true });
   const keep = new Set(stations.map((s) => `${s.id}.json`));
   for (const file of await readdir(PLANS)) if (!keep.has(file)) await rm(join(PLANS, file));
   await Promise.all(
     stations.map((s) => {
       const walk = walks[s.id];
+      const origin = originOf(s, origins);
       const plan: StationPlan = {
         id: s.id,
+        ...(origin && { origin }),
         exits: exitsOf(s.id),
         ...busOf(s.at),
         ...(walk?.walk5 && { walk5: walk.walk5 }),

@@ -16,7 +16,8 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.sw.json && tsc --noEmit -p scripts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "data": "node scripts/build-data.ts"
+    "data": "node scripts/build-data.ts",
+    "origins": "node scripts/origins.ts"
   },
   "dependencies": {
     "@fontsource/fira-sans": "^6.0.0",

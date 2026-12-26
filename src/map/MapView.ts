@@ -1,5 +1,6 @@
 import type { Feature, FeatureCollection, Position } from 'geojson';
 import {
+  AttributionControl,
   type FilterSpecification,
   type GeoJSONSource,
   Map as MapLibreMap,
@@ -78,8 +79,13 @@ export class MapView {
       dragRotate: false,
       pitchWithRotate: false,
       touchPitch: false,
-      attributionControl: { compact: true, customAttribution: CREDITS },
+      attributionControl: false,
     });
+    // 右边是缩放按钮；手机上展开列表后地图很矮，放右下角会压住它们
+    map.addControl(
+      new AttributionControl({ compact: true, customAttribution: CREDITS }),
+      'bottom-left',
+    );
     map.touchZoomRotate.disableRotation();
     map.keyboard.disableRotation();
     this.#map = map;

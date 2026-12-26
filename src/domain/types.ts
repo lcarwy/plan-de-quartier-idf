@@ -51,9 +51,17 @@ export interface BusStop {
   lines: string[];
 }
 
+/** 站名的由来：只有法语。原文在 data/origines.json */
+export interface Origin {
+  text: string;
+  /** 法语维基百科的条目名 */
+  source: string;
+}
+
 /** public/data/plans/<id>.json */
 export interface StationPlan {
   id: number;
+  origin?: Origin;
   exits: Exit[];
   busLines: Record<string, { label: string; color: string; text: string }>;
   bus: BusStop[];

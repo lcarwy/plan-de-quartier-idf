@@ -373,6 +373,15 @@ h2 {
   margin-top: 20px;
 }
 
+.origin p + p {
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+.origin a {
+  color: inherit;
+}
+
 .intro {
   margin-top: 4px;
   color: var(--muted);
@@ -757,9 +766,10 @@ article > .notice {
     transform: translateX(-50%);
   }
 
-  /* 来源说明让到展开按钮上方，互不遮挡 */
-  .map .maplibregl-ctrl-bottom-right {
+  /* 来源说明在展开按钮上方、右侧控件左边，互不遮挡 */
+  .map .maplibregl-ctrl-bottom-left {
     bottom: 32px;
+    max-width: calc(100% - 64px);
   }
 
   .panel-expanded .panel-handle .icon {

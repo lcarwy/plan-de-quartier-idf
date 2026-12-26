@@ -11,7 +11,7 @@ import {
   stations,
 } from '../app/state.ts';
 import { distance, nearest } from '../domain/geo.ts';
-import type { BusStop, Exit, LonLat, Station, StationPlan } from '../domain/types.ts';
+import type { BusStop, Exit, LonLat, Origin, Station, StationPlan } from '../domain/types.ts';
 import { formatDistance, t } from '../i18n/index.ts';
 import { BackIcon, CheckIcon, ChevronIcon, ExitIcon, ShareIcon } from './icons.tsx';
 import { LineBadges } from './LineBadge.tsx';
@@ -153,7 +153,25 @@ function PlanDetails({ station, plan }: { station: Station; plan: StationPlan })
           <p class="muted">{t('station.noBus')}</p>
         </section>
       )}
+      {plan.origin && <NameOrigin origin={plan.origin} />}
     </>
+  );
+}
+
+/** 站名的由来：不论界面语言，这一节都是法语 */
+function NameOrigin({ origin }: { origin: Origin }) {
+  const url = `https://fr.wikipedia.org/wiki/${encodeURIComponent(origin.source.replaceAll(' ', '_'))}`;
+  return (
+    <section class="origin" lang="fr">
+      <h2>Origine du nom</h2>
+      <p>{origin.text}</p>
+      <p class="muted">
+        D’après Wikipédia :{' '}
+        <a href={url} target="_blank" rel="noopener">
+          {origin.source}
+        </a>
+      </p>
+    </section>
   );
 }
 

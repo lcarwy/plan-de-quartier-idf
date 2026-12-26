@@ -10,6 +10,7 @@ Pour chaque station :
 - les **sorties**, avec leur numéro et leur nom ;
 - les **arrêts de bus** à moins de 650 m et leurs lignes, Noctilien compris ;
 - la zone accessible **à pied en 5 et 10 minutes** ;
+- l'**origine de son nom**, en deux ou trois phrases ;
 - les stations voisines.
 
 Le site existe en français et en chinois. Il trouve la station la plus proche (la position reste dans le navigateur), s'installe sur le téléphone, et les plans déjà consultés s'ouvrent **sans réseau**.
@@ -24,12 +25,15 @@ Le site existe en français et en chinois. Il trouve la station la plus proche (
 | Lignes et couleurs, arrêts de bus           | [Île-de-France Mobilités](https://data.iledefrance-mobilites.fr)                                                                                     | ODbL                |
 | Zones de marche                             | [IGN – Géoplateforme](https://geoservices.ign.fr)                                                                                                    | Licence Ouverte 2.0 |
 | Fond de plan (rues, bâtiments, équipements) | [OpenStreetMap](https://www.openstreetmap.org/copyright), via [OpenMapTiles](https://www.openmaptiles.org) et [OpenFreeMap](https://openfreemap.org) | ODbL                |
+| Origine des noms (résumés)                  | [Wikipédia](https://fr.wikipedia.org), article cité sous chaque texte                                                                                | CC BY-SA 4.0        |
 | Pictogrammes · police                       | [Maki](https://labs.mapbox.com/maki-icons/) · [Fira Sans](https://github.com/mozilla/Fira)                                                           | CC0 · SIL OFL       |
 
 Limites connues :
 
 - Une cinquantaine de gares se trouvent juste hors de la région, là où vont les trains franciliens (Creil, Chartres, Malesherbes…).
 - Environ 220 arrêts, presque tous des arrêts de tram en surface, n'ont pas d'accès dans les données publiques.
+- Une vingtaine de stations, surtout des arrêts de tram, n'ont pas d'origine du nom faute de source.
+- Beaucoup de noms anciens ont une origine incertaine : le texte le dit (« viendrait de… »).
 - Certaines sorties n'ont ni numéro ni nom dans les données.
 - Les zones de marche sont des estimations de l'IGN, arrondies pour l'affichage.
 
@@ -43,10 +47,12 @@ npm run dev       # 本地预览
 npm test          # 单元测试 + 数据检查
 npm run build     # 类型检查 + 构建到 dist/
 npm run data      # 从 IDFM / IGN 重新生成 public/data
+npm run origins   # 只把 data/origines.json 写进每站的 JSON
 ```
 
 ```
 scripts/build-data.ts     下载开放数据，生成 public/data（车站索引、每站一个 JSON、线路走向）
+data/origines.json        站名由来（法语），手工编写；站名改了就不再显示，需要更新
 data/walk.json            IGN 步行范围的缓存：车站位置没变就不重新请求
 src/domain/               搜索、距离等纯函数
 src/map/                  海报风格的地图样式，站牌和出口牌用 canvas 现画
@@ -64,4 +70,4 @@ src/sw.ts                 离线缓存规则
 
 ## Licence
 
-Code : MIT. Données : voir ci-dessus.
+Code : MIT. Données : voir ci-dessus. Les textes de `data/origines.json` sont des résumés d'articles de Wikipédia, sous licence CC BY-SA 4.0.
